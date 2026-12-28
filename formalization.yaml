@@ -1,0 +1,80 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "The Lindelöf Hypothesis for Zeta Zero Ordinates: Corollary 1 (both estimates; the second read as the upper bound its proof gives), plus the Section 1 remark that the shifted sum over i(1/2 - rho) equals the sum over ordinates under RH, unconditional",
+    "description": "Let gamma run over the ordinates of the nontrivial zeros of the Riemann zeta function, counted with multiplicity, and fix 0 < c < 1. The result bounds the sum of gamma^(-i tau) over x <= gamma < 2x by a constant (depending on c) times x log x/|tau| + (log x)^2 when 1 <= |tau| <= c x log 2, and by x^(1/2+o(1)) when c x log 2 <= |tau| = o(x log x). Garunkštis, Sourmelidis and Steuding proved this assuming the Riemann Hypothesis; the Lean theorem has no such hypothesis, because RH is supplied by a separate Lean proof. The conditional argument is ported from google-deepmind/formal-papers-2025, which also contains a version of these corollaries without the hypothesis, using a different Lean proof of RH.",
+    "authors": [
+      "Joe Salamy"
+    ],
+    "license": "Apache-2.0",
+    "responsible_maintainers": [
+      "Joe Salamy"
+    ]
+  },
+  "classification": {
+    "arxiv": [
+      "math.NT"
+    ],
+    "msc2020": [
+      "11M26",
+      "11M06"
+    ]
+  },
+  "sources": [
+    {
+      "title": "The Lindelöf Hypothesis for Zeta Zero Ordinates",
+      "type": "paper",
+      "relationship": "adapts",
+      "note": "Corollary 1 (both estimates; the second read as the upper bound its proof gives), plus the Section 1 remark that the shifted sum over i(1/2 - rho) equals the sum over ordinates under RH. The source assumes the hypothesis; this statement does not.",
+      "author_endorsement": "not-contacted",
+      "location": "https://arxiv.org/abs/2505.14228",
+      "authors": [
+        "Ramūnas Garunkštis",
+        "Athanasios Sourmelidis",
+        "Jörn Steuding"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/google-deepmind/formal-papers-2025/tree/fde6d4f5b0e0d4fd44b90146a5cc341c0dfcb504",
+      "relationship": "adapts",
+      "note": "Port of its conditional proof. Took 11 modules of the package arxiv/2505.14228 (Apache-2.0), with the modules they import from google-deepmind/formal-papers at 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (PaperLib, Apache-2.0) and TauCetiProject/TauCeti at d91980bdc255e6e50506be147ad9bcb88eb9fcc0 (Apache-2.0). Changes to the 435 vendored files: imports and module headers rewritten, set_option lines added, '@[expose] public section' added to nine TauCeti files, and one private PaperLib theorem made public. The source's Unconditional.lean was not taken: ClaimProof.lean instead applies the source's conditional theorems to the RH proof in OAI.NumberTheory.ExtendedRiemannHypothesis.Main. Bridge.lean is new and shows that the Mathlib-only sums in Claim.lean equal the source's sums over a multiplicity-indexed set of zeros."
+    },
+    {
+      "id": "https://github.com/markprizmic1-source/artin-lean",
+      "relationship": "builds-on",
+      "note": "OpenAI's Lean proof of the extended Riemann hypothesis, ported to Mathlib v4.36.0; it discharges the hypothesis."
+    }
+  ],
+  "status": {
+    "scope": "Corollary 1 (both estimates; the second read as the upper bound its proof gives), plus the Section 1 remark that the shifted sum over i(1/2 - rho) equals the sum over ordinates under RH",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": []
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "autonomous",
+        "models": [
+          "opencode-go/deepseek-v4.1-flash:high"
+        ],
+        "framework": "omp agent swarm",
+        "tool_setup": "AI agents chose the theorem, wrote or ported the Lean code and compared the statement with the paper."
+      }
+    ],
+    "notes": "No human reviewed the Lean code or the statement before submission."
+  },
+  "fidelity": {
+    "divergences": "(1) The paper writes the second estimate as an equality, 'sum = x^(1/2+o(1))'. The Lean statement is the upper bound |sum| <= x^(1/2+o(1)) only, and no lower bound is claimed; the paper obtains the corollary by a trivial upper bound on a prime-power sum, so only the upper bound is supported there. (2) The condition |tau| = o(x log x) is given in several forms: a uniform one (for every eps there is delta such that the bound holds for |tau| <= delta x log x, either with a constant for x >= 2 or without one for x >= X_0), and one for functions tau(x) with tau(x) = o(x log x). (3) The range x >= 2, implicit in the paper's corollary, is explicit; a further version of the first estimate drops it. The separate statements of the second estimate allow every c > 0, not only c < 1. (4) Added statements not displayed in the paper's corollary: the identity between the shifted and ordinate sums for all real x, y, tau (in the paper, the unnumbered step 'then assume RH'), and a check that the two ranges are compatible at |tau| = c x log 2. (5) Theorems 1, 2 and 3 of the paper are not claimed. The source formalization reports a sign error in the main term of the paper's Theorem 2 and proves a corrected version; Corollary 1 is not affected."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "an AI agent"
+    ],
+    "notes": "An AI agent compared Claim.lean with the paper; Lean's comparator accepted the proof."
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "challenge_module": "Claim",
+ "solution_module": "ClaimProof",
+ "theorem_names": [
+  "corollary1",
+  "corollary1_overlap_compatible_unconditional",
+  "exists_littleO_exponent_zetaZeroOrdDyadicSum",
+  "exists_norm_zetaZeroOrdDyadicSum_le_large_tau",
+  "exists_norm_zetaZeroOrdDyadicSum_le_small_tau",
+  "exists_norm_zetaZeroOrdDyadicSum_le_small_tau_unrestricted",
+  "exists_threshold_norm_zetaZeroOrdDyadicSum_le_large_tau",
+  "norm_zetaZeroOrdDyadicSum_le_rpow_eventually_isLittleO",
+  "shiftedZetaZeroSum_eq_zetaZeroOrdDyadicSum"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}

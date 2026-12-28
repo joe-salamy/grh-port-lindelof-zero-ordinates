@@ -1,0 +1,7 @@
+Vendored from google-deepmind/formal-papers at commit
+73c76b4ba5589d4214cc55baeacc7d3984d29c86 (Apache License 2.0; see LICENSE-formal-papers).
+PaperLib modules were copied under ClaimProof/PaperLib/ and their imports rewritten to
+ClaimProof.*; the three modules CriticalZeroProportion, CriticalZeroCount and ZetaZeroBounds have
+`set_option maxSynthPendingDepth 3` / `set_option relaxedAutoImplicit false` added after imports,
+and `analyticOrderNatAt_zetaEntireCompletion_eq_riemannZeta` in CriticalZeroProportion is made
+public for the bridge.
